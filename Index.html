@@ -1,202 +1,314 @@
+```html
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>สมุดบันทึกระโนด — ภูมิปัญญาขนมเปี๊ยะระโนดและวิถีถิ่นคาบสมุทรสทิงพระ จ.สงขลา</title>
-    <meta name="description" content="คลังความรู้และสารคดีวัฒนธรรมอาหารเรื่องขนมเปี๊ยะระโนด จังหวัดสงขลา รวบรวมประวัติศาสตร์ ร้านดั้งเดิม กระบวนการผลิตไข่ครอบสงขลา GI ตารางโภชนาการ สารก่อภูมิแพ้ตามประกาศ สธ. 474/2569 และวิธีเก็บรักษา">
-    <meta name="keywords" content="ขนมเปี๊ยะระโนด, สงขลา, ลิ่มไทยฮ่วน, ปากแตระ, แม่หนอม, จุฬาวรรณ, สงวนศรี, โกแม็กซ์, ไข่ครอบสงขลา">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>ภูมิปัญญาขนมเปี๊ยะระโนด — จ.สงขลา</title>
+    <meta name="description" content="คลังความรู้และสารคดีวัฒนธรรมอาหารเรื่องขนมเปี๊ยะระโนด จังหวัดสงขลา รวบรวมประวัติศาสตร์ กระบวนการผลิต ไส้และหน้าตัดทั้ง 6 ชนิด พร้อมวิธีทำ ตารางโภชนาการ สารก่อภูมิแพ้ตามประกาศ สธ. 474/2569 และวิธีเก็บรักษา">
+    <meta name="keywords" content="ขนมเปี๊ยะระโนด, สงขลา, ไส้ถั่วทองไข่เค็ม, ไส้ฟักเชื่อม, ไส้เผือกกวน, ไส้ถั่วดำ, ไส้งาดำ, ไส้ทุเรียนกวน, ไข่ครอบสงขลา GI, ประกาศ สธ 474">
+
+    <!-- Fonts: Noto Serif Thai + IBM Plex Sans Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F2EA',
+                        surface: '#FCFBF8',
+                        ink: '#1F1B18',
+                        muted: '#63584D',
+                        seal: '#8C2D19',
+                        sealSoft: '#F6E4DF',
+                        palm: '#6B512E',
+                        moss: '#3E5A3C',
+                        hairline: '#DDD5C7'
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif Thai"', 'serif'],
+                        sans: ['"IBM Plex Sans Thai"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
     <style>
-        body { font-family: 'Noto Sans Thai', sans-serif; }
-        h1, h2, h3, .font-serif-th { font-family: 'Noto Serif Thai', serif; }
+        body {
+            background-color: #F6F2EA;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(140, 45, 25, 0.055), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(107, 81, 46, 0.07), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(140, 45, 25, 0.045), transparent 45%);
+            background-attachment: fixed;
+            color: #1F1B18;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-size: 16.5px;
+            line-height: 1.85;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Noto Serif Thai', serif;
+        }
+        .rule-top {
+            position: relative;
+            border-top: 1px solid #DDD5C7;
+        }
+        .rule-top::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 88px;
+            height: 2px;
+            background: linear-gradient(90deg, #8C2D19, #C48F47, transparent);
+        }
+        .tab-btn[aria-selected="true"],
+        .cat-btn[aria-pressed="true"] {
+            background-color: #1F1B18;
+            color: #F6F2EA;
+            border-color: #1F1B18;
+            box-shadow: 0 6px 16px rgba(31, 27, 24, 0.16);
+        }
+        /* Editorial Card Hover & Depth */
+        .editorial-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px -12px rgba(31, 27, 24, 0.14);
+            border-color: #C48F47;
+        }
+        /* Smooth Scroll Reveal */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
     </style>
 </head>
-<body class="bg-amber-50/40 text-stone-800 antialiased">
+<body class="antialiased selection:bg-seal selection:text-paper">
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-amber-200/70">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#" class="font-serif-th font-bold text-xl text-amber-900 flex items-center gap-2">
-                <span>🥮</span> สมุดบันทึกระโนด
+    <!-- Reading Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-hairline/70 pointer-events-none">
+        <div id="reading-progress" class="h-full w-0 bg-seal transition-[width] duration-150"></div>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <span id="site-logo-container" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-seal"></span>
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-ink tracking-tight">ภูมิปัญญาขนมเปี๊ยะระโนด</span>
             </a>
-            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
-                <a href="#history" class="hover:text-amber-800 transition">ประวัติศาสตร์</a>
-                <a href="#shops" class="hover:text-amber-800 transition">ร้านดั้งเดิม</a>
-                <a href="#egg" class="hover:text-amber-800 transition">ไข่ครอบสงขลา</a>
-                <a href="#nutrition" class="hover:text-amber-800 transition">โภชนาการ & ภูมิแพ้</a>
-                <a href="#storage" class="hover:text-amber-800 transition">การเก็บรักษา</a>
+
+            <!-- Desktop Navigation -->
+            <nav aria-label="หมวดหมู่หลัก" class="hidden lg:flex items-center gap-6 text-sm text-muted">
+                <a href="#story" class="hover:text-seal transition-colors">รากเหง้า</a>
+                <a href="#craft" class="hover:text-seal transition-colors">การผลิต</a>
+                <a href="#flavors" class="hover:text-seal transition-colors">ไส้และวิธีทำ</a>
+                <a href="#safety" class="hover:text-seal transition-colors">โภชนาการ &amp; ฉลาก</a>
+                <a href="#storage" class="hover:text-seal transition-colors">การเก็บรักษา</a>
+                <a href="#faq" class="hover:text-seal transition-colors">ถาม-ตอบ</a>
+            </nav>
+
+            <!-- Action Buttons (Search & Share only) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" onclick="toggleSearch()" aria-label="เปิดช่องค้นหา" class="px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm text-ink hover:border-ink transition-colors">
+                    ค้นหา
+                </button>
+                <button type="button" id="admin-toggle-btn" onclick="openAdminPanel()" class="px-3.5 py-1.5 rounded-full border border-palm/40 bg-surface text-xs sm:text-sm text-palm font-medium hover:bg-ink hover:text-paper hover:border-ink transition-colors">
+                    ผู้ดูแลระบบ
+                </button>
+                <button type="button" onclick="sharePage()" class="px-3.5 py-1.5 rounded-full bg-seal text-paper text-xs sm:text-sm font-medium hover:bg-ink transition-colors">
+                    แชร์
+                </button>
             </div>
         </div>
-    </nav>
 
-    <!-- Hero -->
-    <header class="relative bg-gradient-to-b from-amber-900 to-amber-950 text-amber-50 py-20 px-4 sm:px-6 overflow-hidden">
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <span class="inline-block px-3 py-1 mb-4 text-xs font-medium tracking-wider bg-amber-800/80 border border-amber-700 rounded-full text-amber-200">
-                สารคดีวัฒนธรรมอาหาร · อ.ระโนด จ.สงขลา
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-bold leading-tight mb-6">
-                ภูมิปัญญาขนมเปี๊ยะระโนด<br>และวิถีถิ่นคาบสมุทรสทิงพระ
-            </h1>
-            <p class="text-amber-100/90 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-                คลังความรู้เรื่องขนมเปี๊ยะแป้งบางไส้แน่นที่สืบทอดมากว่าศตวรรษ ตั้งแต่ท่าเรือปากแตระจนถึงครัวบ้านเรือน ผสานเอกลักษณ์ไข่แดงเค็มและไข่ครอบสงขลา GI
-            </p>
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="#shops" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-amber-950 font-semibold rounded-xl transition shadow-lg">
-                    สำรวจร้านดั้งเดิม
-                </a>
-                <a href="#nutrition" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-xl border border-white/20 transition">
-                    ดูข้อมูลโภชนาการ
-                </a>
+        <!-- Mobile Horizontal Scrollable Pill Navigation -->
+        <nav aria-label="หมวดหมู่เลื่อนแนวนอน" class="lg:hidden border-t border-hairline/70 px-4 py-2 flex items-center gap-2 text-xs text-ink overflow-x-auto no-scrollbar whitespace-nowrap">
+            <a href="#story" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-seal transition-colors">รากเหง้า</a>
+            <a href="#craft" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-seal transition-colors">การผลิต</a>
+            <a href="#flavors" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-seal transition-colors">ไส้และวิธีทำ</a>
+            <a href="#safety" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-seal transition-colors">โภชนาการ &amp; ฉลาก</a>
+            <a href="#storage" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-seal transition-colors">การเก็บรักษา</a>
+            <a href="#faq" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-seal transition-colors">ถาม-ตอบ</a>
+        </nav>
+
+        <!-- Search Drawer -->
+        <div id="search-drawer" class="hidden border-t border-hairline bg-surface px-4 sm:px-5 py-4 shadow-sm">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex items-center gap-2">
+                    <label for="site-search" class="sr-only">ค้นหาข้อมูลขนมเปี๊ยะระโนด</label>
+                    <input id="site-search" type="search" oninput="runSearch()" placeholder="ค้นหา เช่น ถั่วทอง ฟักเชื่อม เผือกกวน งาดำ ทุเรียน ไข่เค็ม 474..." class="flex-1 px-4 py-2.5 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-seal">
+                    <button type="button" onclick="toggleSearch()" class="px-4 py-2.5 rounded-xl border border-hairline text-sm text-muted hover:text-ink transition-colors">ปิด</button>
+                </div>
+                <div id="search-results" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+    <main id="top" class="max-w-6xl mx-auto px-5">
 
-        <!-- History -->
-        <section id="history" class="scroll-mt-20">
-            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
-                ประวัติศาสตร์ขนมเปี๊ยะระโนด
-            </h2>
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-100 space-y-4 leading-relaxed text-stone-700">
-                <p>
-                    อำเภอระโนดเป็นดินแดนคาบสมุทรที่อุดมสมบูรณ์ทั้งทะเลสาบสงขลาและอ่าวไทย ในอดีตชุมชนชาวจีนโพ้นทะเลได้เข้ามาตั้งถิ่นฐานและค้าขายบริเวณย่านตลาดระโนดและปากแตระ นำเอาวัฒนธรรมการทำขนมไหว้เจ้าและขนมเปี๊ยะแบบแต้จิ๋วและฮกเกี้ยนเข้ามาผสมผสานกับวัตถุดิบท้องถิ่น
+        <!-- HERO: Split Editorial Opening -->
+        <section class="pt-12 pb-14 md:pt-16 md:pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex flex-wrap items-center gap-2 text-xs text-seal font-medium mb-4">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sealSoft">คลังความรู้โครงงาน</span>
+                        <span class="text-muted">อ.ระโนด จ.สงขลา</span>
+                        <span class="text-muted">•</span>
+                        <span class="text-muted">อัปเดตธันวาคม ๒๕๖๙</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.24] tracking-tight mb-5">
+                        <span data-edit-key="hero-title-1">ภูมิปัญญาขนมเปี๊ยะระโนด</span><br>
+                        <span data-edit-key="hero-title-2" class="font-normal italic text-palm">จากชุมชนริมคลองสู่รสชาติร่วมสมัย</span>
+                    </h1>
+                    <p data-edit-key="hero-desc" class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+                        รวบรวมประวัติศาสตร์ เทคนิคการรีดแป้งสองชั้น หน้าตัดและวิธีทำขนมเปี๊ยะทั้ง ๖ ไส้ ข้อมูลโภชนาการ สารก่อภูมิแพ้ตามประกาศ สธ. ๔๗๔/๒๕๖๙ และการเก็บรักษาอย่างถูกต้อง
+                    </p>
+                    <p id="share-toast" class="hidden mt-4 text-xs font-medium text-moss"></p>
+                </div>
+
+                <div class="lg:col-span-5 lg:border-l lg:border-hairline lg:pl-8">
+                    <dl class="grid grid-cols-3 lg:grid-cols-1 gap-4 text-sm">
+                        <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between border-b border-hairline pb-3">
+                            <dt class="text-muted">ต้นตำรับที่มีบันทึก</dt>
+                            <dd class="font-semibold text-ink">พ.ศ. ๒๔๙๖</dd>
+                        </div>
+                        <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between border-b border-hairline pb-3">
+                            <dt class="text-muted">อายุเก็บทำสด (นอกตู้เย็น)</dt>
+                            <dd class="font-semibold text-ink">๓–๔ วัน*</dd>
+                        </div>
+                        <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between">
+                            <dt class="text-muted">กฎหมายฉลากบังคับใช้</dt>
+                            <dd class="font-semibold text-seal">สธ. ๔๗๔/๒๕๖๙</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Hero Editorial Cross-Section SVG -->
+            <figure class="mt-10">
+                <div id="hero-media-container" class="w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-[#EFE9DD] border border-hairline rounded-2xl shadow-[0_24px_55px_-20px_rgba(31,27,24,0.22)] ring-1 ring-palm/10 flex items-center justify-center relative">
+                    <svg viewBox="0 0 800 320" class="w-full h-full object-cover" role="img" aria-label="ภาพหน้าตัดขนมเปี๊ยะไส้ถั่วทองไข่เค็ม">
+                        <defs>
+                            <radialGradient id="heroBgGrad" cx="50%" cy="45%" r="60%">
+                                <stop offset="0%" stop-color="#F6F1E7"/>
+                                <stop offset="100%" stop-color="#E7DEC9"/>
+                            </radialGradient>
+                            <linearGradient id="crustGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#E9BE7E"/>
+                                <stop offset="100%" stop-color="#CFA05A"/>
+                            </linearGradient>
+                            <radialGradient id="beanGrad" cx="45%" cy="40%" r="55%">
+                                <stop offset="0%" stop-color="#F4CC5C"/>
+                                <stop offset="100%" stop-color="#DBA024"/>
+                            </radialGradient>
+                            <radialGradient id="yolkGrad" cx="38%" cy="35%" r="60%">
+                                <stop offset="0%" stop-color="#E86E34"/>
+                                <stop offset="60%" stop-color="#C94A1E"/>
+                                <stop offset="100%" stop-color="#9A3110"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="320" fill="url(#heroBgGrad)"/>
+                        <!-- Soft shadow -->
+                        <ellipse cx="400" cy="248" rx="195" ry="24" fill="#C9BCA5" opacity="0.55"/>
+                        <!-- Outer Flaky Pastry Crust Layers -->
+                        <ellipse cx="400" cy="172" rx="176" ry="74" fill="url(#crustGrad)" stroke="#9E682A" stroke-width="2.5"/>
+                        <ellipse cx="400" cy="172" rx="164" ry="65" fill="#F6DFB7" stroke="#C48F47" stroke-width="1.4" stroke-dasharray="7 4"/>
+                        <ellipse cx="400" cy="172" rx="152" ry="57" fill="#E8C287" stroke="#A66E2E" stroke-width="1.2"/>
+                        <ellipse cx="400" cy="172" rx="142" ry="50" fill="#F8E7C8" stroke="#C99958" stroke-width="1" stroke-dasharray="4 3"/>
+                        <!-- Mung Bean Filling -->
+                        <ellipse cx="400" cy="172" rx="132" ry="44" fill="url(#beanGrad)"/>
+                        <!-- Salted Egg Yolk Core -->
+                        <circle cx="400" cy="172" r="35" fill="url(#yolkGrad)"/>
+                        <circle cx="389" cy="161" r="10" fill="#F7A97C" opacity="0.45"/>
+                        <!-- Red Stamp Dot on top edge hint -->
+                        <circle cx="400" cy="105" r="5" fill="#8C2D19" opacity="0.75"/>
+                        <!-- Callout Lines & Labels -->
+                        <line x1="252" y1="130" x2="178" y2="86" stroke="#63584D" stroke-width="1.2"/>
+                        <circle cx="252" cy="130" r="3" fill="#63584D"/>
+                        <text x="170" y="84" text-anchor="end" font-size="13.5" font-weight="600" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">แป้งสองชั้นรีดบางซ้อนชั้น</text>
+                        <text x="170" y="102" text-anchor="end" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">แป้งนอกห่อแป้งในม้วนซ้ำ ๒ รอบ</text>
+
+                        <line x1="510" y1="158" x2="602" y2="114" stroke="#63584D" stroke-width="1.2"/>
+                        <circle cx="510" cy="158" r="3" fill="#63584D"/>
+                        <text x="610" y="114" text-anchor="start" font-size="13.5" font-weight="600" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">ไส้ถั่วทองกวนเนียน</text>
+                        <text x="610" y="132" text-anchor="start" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">อบควันเทียนหอมอ่อนๆ</text>
+
+                        <line x1="428" y1="195" x2="540" y2="236" stroke="#8C2D19" stroke-width="1.4"/>
+                        <circle cx="428" cy="195" r="3.5" fill="#8C2D19"/>
+                        <text x="548" y="236" text-anchor="start" font-size="13.5" font-weight="700" fill="#8C2D19" font-family="IBM Plex Sans Thai, sans-serif">ไข่แดงเค็มเต็มใบ</text>
+                        <text x="548" y="254" text-anchor="start" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">วัตถุดิบลุ่มน้ำทะเลสาบสงขลา</text>
+                    </svg>
+                </div>
+                <figcaption class="mt-3 text-xs sm:text-sm text-muted flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span>ภาพที่ ๑ — หน้าตัดขนมเปี๊ยะไส้ถั่วทองไข่เค็ม แสดงเลเยอร์แป้งบางซ้อนชั้นและไข่แดงเค็มตรงกลาง</span>
+                    <span class="text-palm shrink-0">อ่านประมาณ ๕ นาที • อ.ระโนด จ.สงขลา</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- SECTION 1: รากเหง้าที่ริมคลองระโนด -->
+        <section id="story" class="py-14 rule-top grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+            <div class="md:col-span-4 space-y-5">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-seal font-semibold">01 / Heritage</p>
+                    <h2 data-edit-key="story-title" class="text-2xl sm:text-3xl font-bold mt-1">รากเหง้าที่ริมคลองระโนด</h2>
+                </div>
+                <aside class="pl-4 border-l-2 border-seal text-sm text-ink/90 italic leading-relaxed">
+                    <span data-edit-key="story-quote">“ขนมเปี๊ยะระโนดไม่ใช่เพียงของฝาก แต่เป็นมรดกทางวัฒนธรรมที่ผูกโยงชุมชนชาวไทยเชื้อสายจีนเข้ากับวัตถุดิบพื้นถิ่นคาบสมุทรสทิงพระ”</span>
+                    <span class="block not-italic text-xs text-muted mt-1">— สาระสำคัญจากงานวิจัย RDG5250087 (สกสว.)</span>
+                </aside>
+            </div>
+
+            <div class="md:col-span-8 space-y-5 text-ink/90">
+                <p data-edit-key="story-p1">
+                    อำเภอระโนด จังหวัดสงขลา ตั้งอยู่บนคาบสมุทรสทิงพระระหว่างทะเลสาบสงขลากับอ่าวไทย ชุมชนริมคลองระโนดในอดีตเป็นศูนย์กลางการค้าขายของชาวไทยเชื้อสายจีน ซึ่งนำภูมิปัญญาการทำ <strong>ขนมเปี๊ยะ</strong> เข้ามาผสมผสานกับวัตถุดิบท้องถิ่นอย่างถั่วเขียว น้ำมันพืชและมันหมู งา และไข่เป็ดจากพื้นที่ลุ่มน้ำ
                 </p>
-                <p>
-                    จุดเด่นของขนมเปี๊ยะระโนดคือ <strong>เปลือกแป้งที่บางกรอบหรือนุ่มละมุนซ้อนกันเป็นชั้น</strong> หอมกลิ่นควันเทียนและน้ำมันพืช/น้ำมันหมูที่เจียวอย่างพิถีพิถัน ไส้ถั่วเขียวกวนหรือไส้ฟักเชื่อมที่หวานกำลังดี ไม่เลี่ยน และนิยมใส่ไข่แดงเค็มเต็มใบจากเป็ดเลี้ยงในท้องทุ่งคาบสมุทรสทิงพระ
+                <p data-edit-key="story-p2">
+                    จุดเด่นของขนมเปี๊ยะระโนดอยู่ที่ <strong>เปลือกแป้งบางซ้อนชั้น</strong> ไม่ร่วนแตกง่าย หอมกลิ่นควันเทียนอ่อนๆ และรสไส้ที่กลมกล่อมไม่หวานจัดจนเลี่ยน จึงนิยมใช้เป็นของฝากประจำอำเภอและขนมมงคลในเทศกาลสำคัญ เช่น ตรุษจีน สารทจีน และงานแต่งงาน
                 </p>
-            </div>
-        </section>
-
-        <!-- Shops -->
-        <section id="shops" class="scroll-mt-20">
-            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 border-l-4 border-amber-600 pl-4">
-                ทำเนียบร้านดั้งเดิมและแบรนด์ขึ้นชื่อ
-            </h2>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
-                    <h3 class="font-bold text-lg text-amber-900 mb-2">ลิ่มไทยฮ่วน</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">ตำนานขนมเปี๊ยะเก่าแก่คู่เมืองระโนด โดดเด่นด้วยสูตรดั้งเดิม แป้งหอมบาง ไส้เนียนละเอียด</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
-                    <h3 class="font-bold text-lg text-amber-900 mb-2">ขนมเปี๊ยะปากแตระ</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">สูตรจากชุมชนริมคลองปากแตระ เน้นความสดใหม่ ทำวันต่อวัน รสชาติกลมกล่อมสไตล์พื้นบ้าน</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
-                    <h3 class="font-bold text-lg text-amber-900 mb-2">แม่หนอม</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">ขึ้นชื่อเรื่องไส้ถั่วไข่เค็มและไส้ฟักหอมควันเทียน บรรจุภัณฑ์เหมาะสำหรับซื้อเป็นของฝาก</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
-                    <h3 class="font-bold text-lg text-amber-900 mb-2">จุฬาวรรณ</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">ขนมเปี๊ยะเนื้อนุ่มละมุน พัฒนาไส้หลากหลายตอบโจทย์ทั้งคนรุ่นเก่าและคนรุ่นใหม่</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
-                    <h3 class="font-bold text-lg text-amber-900 mb-2">สงวนศรี</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">เอกลักษณ์อยู่ที่ความพิถีพิถันในการกวนไส้และการอบให้ได้สีเหลืองทองสวยงาม</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
-                    <h3 class="font-bold text-lg text-amber-900 mb-2">โกแม็กซ์</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">ร้านร่วมสมัยที่นำวัตถุดิบท้องถิ่นระโนดมาสร้างสรรค์เป็นขนมเปี๊ยะรสชาติเข้มข้น</p>
+                <div class="text-sm text-muted bg-surface border border-hairline rounded-xl p-4">
+                    <h3 class="font-bold text-ink text-sm mb-1">เกร็ดวัตถุดิบท้องถิ่น: ไข่แดงเค็ม</h3>
+                    <p>
+                        พื้นที่คาบสมุทรสทิงพระเป็นแหล่งเลี้ยงเป็ดไล่ทุ่งตามธรรมชาติรอบทะเลสาบสงขลา ทำให้ได้ไข่เป็ดที่มีไข่แดงสีแดงสดและมัน ซึ่งเป็นวัตถุดิบสำคัญในการนำมาดองทำไข่แดงเค็มสำหรับไส้ขนมเปี๊ยะ รวมถึงนำไปทำ <em>ไข่ครอบสงขลา GI</em> ของจังหวัดด้วย
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Salted Egg GI -->
-        <section id="egg" class="scroll-mt-20">
-            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
-                หัวใจสำคัญ: ไข่ครอบสงขลา (GI) และไข่แดงเค็ม
-            </h2>
-            <div class="bg-amber-900/5 rounded-2xl p-6 sm:p-8 border border-amber-200/80 space-y-4 text-stone-700 leading-relaxed">
-                <p>
-                    <strong>ไข่ครอบสงขลา</strong> เป็นภูมิปัญญาการถนอมอาหารของชาวประมงลุ่มน้ำทะเลสาบสงขลาที่ได้รับการขึ้นทะเบียนสิ่งบ่งชี้ทางภูมิศาสตร์ (GI) โดยนำไข่แดงเป็ด 2 ฟองมาวางรวมกันในเปลือกไข่ที่ตัดแต่ง แล้วโรยเกลือสมุทรจากนั้นนำไปนึ่ง
-                </p>
-                <p>
-                    ในขนมเปี๊ยะระโนดจะนิยมใช้ไข่แดงเค็มที่มันวาว สีส้มแดงสวย ไม่แข็งกระด้าง และไม่มีกลิ่นคาว เมื่อนำมาอบรวมกับไส้ถั่วกวนจะช่วยตัดความหวานและเพิ่มรสชาติเค็มมันอย่างลงตัว
-                </p>
-            </div>
-        </section>
-
-        <!-- Nutrition & Allergens -->
-        <section id="nutrition" class="scroll-mt-20">
-            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
-                ตารางโภชนาการโดยประมาณ & ข้อมูลผู้แพ้อาหาร
-            </h2>
-            <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead class="bg-amber-100/70 text-amber-950">
-                            <tr>
-                                <th class="p-4 font-semibold">รายการ (ต่อ 1 ชิ้น ~45-50 กรัม)</th>
-                                <th class="p-4 font-semibold">ไส้ถั่วไข่เค็ม</th>
-                                <th class="p-4 font-semibold">ไส้ฟักไข่เค็ม</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-amber-100 text-stone-700">
-                            <tr>
-                                <td class="p-4 font-medium">พลังงานทั้งหมด</td>
-                                <td class="p-4">~170 - 190 kcal</td>
-                                <td class="p-4">~160 - 180 kcal</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">คาร์โบไฮเดรต</td>
-                                <td class="p-4">22 - 25 g</td>
-                                <td class="p-4">24 - 27 g</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">โปรตีน</td>
-                                <td class="p-4">4 - 5 g</td>
-                                <td class="p-4">3 - 4 g</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">ไขมันทั้งหมด</td>
-                                <td class="p-4">7 - 9 g</td>
-                                <td class="p-4">6 - 8 g</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="p-4 bg-red-50/70 border-t border-red-100 text-sm text-red-900">
-                    <strong>คำเตือนสารก่อภูมิแพ้ (อ้างอิงแนวทางประกาศ สธ. 474/2569):</strong> มีส่วนประกอบของ <u>แป้งสาลี (กลูเตน)</u>, <u>ไข่</u>, และอาจมี <u>ถั่วเหลือง/งา</u> หรือ <u>นม</u> ขึ้นอยู่กับสูตรของแต่ละร้าน
-                </div>
-            </div>
-        </section>
-
-        <!-- Storage -->
-        <section id="storage" class="scroll-mt-20">
-            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
-                วิธีเก็บรักษาให้สดใหม่
-            </h2>
-            <div class="grid sm:grid-cols-3 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-amber-100">
-                    <div class="text-2xl mb-2">🌡️</div>
-                    <h3 class="font-bold text-amber-900 mb-1">อุณหภูมิห้อง</h3>
-                    <p class="text-sm text-stone-600">เก็บในภาชนะปิดสนิท พ้นแสงแดด ได้นานประมาณ 3–5 วัน (ไม่ใส่วัตถุกันเสีย)</p>
-                </div>
-                <div class="bg-white p-5 rounded-2xl border border-amber-100">
-                    <div class="text-2xl mb-2">❄️</div>
-                    <h3 class="font-bold text-amber-900 mb-1">แช่ตู้เย็น</h3>
-                    <p class="text-sm text-stone-600">เก็บในกล่องสุญญากาศในช่องธรรมดา ได้นานประมาณ 7–14 วัน</p>
-                </div>
-                <div class="bg-white p-5 rounded-2xl border border-amber-100">
-                    <div class="text-2xl mb-2">🔥</div>
-                    <h3 class="font-bold text-amber-900 mb-1">การอุ่นก่อนรับประทาน</h3>
-                    <p class="text-sm text-stone-600">อุ่นด้วยหม้อทอดไร้น้ำมัน 160°C นาน 3-4 นาที หรือไมโครเวฟ 15-20 วินาที</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-amber-950 text-amber-200/80 py-8 px-4 text-center text-sm mt-12">
-        <p class="font-serif-th text-base text-amber-100 mb-1">สมุดบันทึกระโนด</p>
-        <p>คลังความรู้และวัฒนธรรมอาหารพื้นถิ่น อำเภอระโนด จังหวัดสงขลา</p>
-    </footer>
-
-</body>
-</html>
+        <!-- SECTION 2: กระบวนการผลิตและแผนภาพ -->
+        <section id="craft" class="py-14 rule-top space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                <div class="max-w-2xl">
+                    <p class="text-xs uppercase tracking-widest text-seal font-semibold">02 / Craft &amp; Process</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-1">ขั้นตอนการทำแป้งสองชั้นและการอบควันเทียน</h2>
+                    <p class="text-muted mt-1">เลือกขั้นตอนเพื่ออ่านรายละเอียดและจุดควบคุมคุณภ
