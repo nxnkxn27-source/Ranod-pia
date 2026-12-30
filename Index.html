@@ -1,37 +1,202 @@
-{
-  "hero": {
-    "badge": "คลังเอกสารวัฒนธรรมอาหาร",
-    "updated": "อัปเดตล่าสุด: ๒๘ ธ.ค. ๒๕๖๙",
-    "titleMain": "ภูมิปัญญาขนมเปี๊ยะระโนด:",
-    "titleSub": "เรื่องเล่าจากตลาดเก่าสู่มาตรฐานร่วมสมัย",
-    "subtitle": "สำรวจรากเหง้าชุมชนชาวไทยเชื้อสายจีนย่านถนนชายวารีและตำบลปากแตระ...",
-    "image": ""
-  },
-  "flavors": [
-    {
-      "id": "pandan-yolk",
-      "name": "ไส้ใบเตยหอมไข่เค็ม",
-      "cat": "modern",
-      "badge": "ประยุกต์",
-      "sweet": "หวานน้อย",
-      "fillHex": "#7A9A6B",
-      "yolkHex": "#D96B14",
-      "image": "",
-      "desc": "ไส้ถั่วเขียวกวนผสมน้ำคั้นใบเตยสด หอมละมุน ตัดกับไข่แดงเค็ม",
-      "pair": "ชาเอิร์ลเกรย์ร้อน หรือน้ำขิงอุ่น"
-    }
-  ],
-  "directory": [
-    {
-      "name": "ขนมเปี๊ยะจุฬาวรรณ",
-      "meta": "663/1 ม.4 ต.ระโนด",
-      "desc": "OTOP ขนมเปี๊ยะโบราณหลากหลายสีสัน ไส้ไข่เค็ม เผือก ใบเตย"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "ขนมเปี๊ยะระโนดไร้สารกันบูดเก็บได้นานกี่วัน?",
-      "a": "เก็บนอกตู้เย็นได้ประมาณ 3–4 วัน (บางสูตรความชื้นต่ำซีลสนิทระบุได้ถึง 10 วัน) และแช่เย็น 7–10 วัน"
-    }
-  ]
-}
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมุดบันทึกระโนด — ภูมิปัญญาขนมเปี๊ยะระโนดและวิถีถิ่นคาบสมุทรสทิงพระ จ.สงขลา</title>
+    <meta name="description" content="คลังความรู้และสารคดีวัฒนธรรมอาหารเรื่องขนมเปี๊ยะระโนด จังหวัดสงขลา รวบรวมประวัติศาสตร์ ร้านดั้งเดิม กระบวนการผลิตไข่ครอบสงขลา GI ตารางโภชนาการ สารก่อภูมิแพ้ตามประกาศ สธ. 474/2569 และวิธีเก็บรักษา">
+    <meta name="keywords" content="ขนมเปี๊ยะระโนด, สงขลา, ลิ่มไทยฮ่วน, ปากแตระ, แม่หนอม, จุฬาวรรณ, สงวนศรี, โกแม็กซ์, ไข่ครอบสงขลา">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        h1, h2, h3, .font-serif-th { font-family: 'Noto Serif Thai', serif; }
+    </style>
+</head>
+<body class="bg-amber-50/40 text-stone-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-amber-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-serif-th font-bold text-xl text-amber-900 flex items-center gap-2">
+                <span>🥮</span> สมุดบันทึกระโนด
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="#history" class="hover:text-amber-800 transition">ประวัติศาสตร์</a>
+                <a href="#shops" class="hover:text-amber-800 transition">ร้านดั้งเดิม</a>
+                <a href="#egg" class="hover:text-amber-800 transition">ไข่ครอบสงขลา</a>
+                <a href="#nutrition" class="hover:text-amber-800 transition">โภชนาการ & ภูมิแพ้</a>
+                <a href="#storage" class="hover:text-amber-800 transition">การเก็บรักษา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative bg-gradient-to-b from-amber-900 to-amber-950 text-amber-50 py-20 px-4 sm:px-6 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block px-3 py-1 mb-4 text-xs font-medium tracking-wider bg-amber-800/80 border border-amber-700 rounded-full text-amber-200">
+                สารคดีวัฒนธรรมอาหาร · อ.ระโนด จ.สงขลา
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold leading-tight mb-6">
+                ภูมิปัญญาขนมเปี๊ยะระโนด<br>และวิถีถิ่นคาบสมุทรสทิงพระ
+            </h1>
+            <p class="text-amber-100/90 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+                คลังความรู้เรื่องขนมเปี๊ยะแป้งบางไส้แน่นที่สืบทอดมากว่าศตวรรษ ตั้งแต่ท่าเรือปากแตระจนถึงครัวบ้านเรือน ผสานเอกลักษณ์ไข่แดงเค็มและไข่ครอบสงขลา GI
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#shops" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-amber-950 font-semibold rounded-xl transition shadow-lg">
+                    สำรวจร้านดั้งเดิม
+                </a>
+                <a href="#nutrition" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-xl border border-white/20 transition">
+                    ดูข้อมูลโภชนาการ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+
+        <!-- History -->
+        <section id="history" class="scroll-mt-20">
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
+                ประวัติศาสตร์ขนมเปี๊ยะระโนด
+            </h2>
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-100 space-y-4 leading-relaxed text-stone-700">
+                <p>
+                    อำเภอระโนดเป็นดินแดนคาบสมุทรที่อุดมสมบูรณ์ทั้งทะเลสาบสงขลาและอ่าวไทย ในอดีตชุมชนชาวจีนโพ้นทะเลได้เข้ามาตั้งถิ่นฐานและค้าขายบริเวณย่านตลาดระโนดและปากแตระ นำเอาวัฒนธรรมการทำขนมไหว้เจ้าและขนมเปี๊ยะแบบแต้จิ๋วและฮกเกี้ยนเข้ามาผสมผสานกับวัตถุดิบท้องถิ่น
+                </p>
+                <p>
+                    จุดเด่นของขนมเปี๊ยะระโนดคือ <strong>เปลือกแป้งที่บางกรอบหรือนุ่มละมุนซ้อนกันเป็นชั้น</strong> หอมกลิ่นควันเทียนและน้ำมันพืช/น้ำมันหมูที่เจียวอย่างพิถีพิถัน ไส้ถั่วเขียวกวนหรือไส้ฟักเชื่อมที่หวานกำลังดี ไม่เลี่ยน และนิยมใส่ไข่แดงเค็มเต็มใบจากเป็ดเลี้ยงในท้องทุ่งคาบสมุทรสทิงพระ
+                </p>
+            </div>
+        </section>
+
+        <!-- Shops -->
+        <section id="shops" class="scroll-mt-20">
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 border-l-4 border-amber-600 pl-4">
+                ทำเนียบร้านดั้งเดิมและแบรนด์ขึ้นชื่อ
+            </h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <h3 class="font-bold text-lg text-amber-900 mb-2">ลิ่มไทยฮ่วน</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">ตำนานขนมเปี๊ยะเก่าแก่คู่เมืองระโนด โดดเด่นด้วยสูตรดั้งเดิม แป้งหอมบาง ไส้เนียนละเอียด</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <h3 class="font-bold text-lg text-amber-900 mb-2">ขนมเปี๊ยะปากแตระ</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">สูตรจากชุมชนริมคลองปากแตระ เน้นความสดใหม่ ทำวันต่อวัน รสชาติกลมกล่อมสไตล์พื้นบ้าน</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <h3 class="font-bold text-lg text-amber-900 mb-2">แม่หนอม</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">ขึ้นชื่อเรื่องไส้ถั่วไข่เค็มและไส้ฟักหอมควันเทียน บรรจุภัณฑ์เหมาะสำหรับซื้อเป็นของฝาก</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <h3 class="font-bold text-lg text-amber-900 mb-2">จุฬาวรรณ</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">ขนมเปี๊ยะเนื้อนุ่มละมุน พัฒนาไส้หลากหลายตอบโจทย์ทั้งคนรุ่นเก่าและคนรุ่นใหม่</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <h3 class="font-bold text-lg text-amber-900 mb-2">สงวนศรี</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">เอกลักษณ์อยู่ที่ความพิถีพิถันในการกวนไส้และการอบให้ได้สีเหลืองทองสวยงาม</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <h3 class="font-bold text-lg text-amber-900 mb-2">โกแม็กซ์</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">ร้านร่วมสมัยที่นำวัตถุดิบท้องถิ่นระโนดมาสร้างสรรค์เป็นขนมเปี๊ยะรสชาติเข้มข้น</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Salted Egg GI -->
+        <section id="egg" class="scroll-mt-20">
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
+                หัวใจสำคัญ: ไข่ครอบสงขลา (GI) และไข่แดงเค็ม
+            </h2>
+            <div class="bg-amber-900/5 rounded-2xl p-6 sm:p-8 border border-amber-200/80 space-y-4 text-stone-700 leading-relaxed">
+                <p>
+                    <strong>ไข่ครอบสงขลา</strong> เป็นภูมิปัญญาการถนอมอาหารของชาวประมงลุ่มน้ำทะเลสาบสงขลาที่ได้รับการขึ้นทะเบียนสิ่งบ่งชี้ทางภูมิศาสตร์ (GI) โดยนำไข่แดงเป็ด 2 ฟองมาวางรวมกันในเปลือกไข่ที่ตัดแต่ง แล้วโรยเกลือสมุทรจากนั้นนำไปนึ่ง
+                </p>
+                <p>
+                    ในขนมเปี๊ยะระโนดจะนิยมใช้ไข่แดงเค็มที่มันวาว สีส้มแดงสวย ไม่แข็งกระด้าง และไม่มีกลิ่นคาว เมื่อนำมาอบรวมกับไส้ถั่วกวนจะช่วยตัดความหวานและเพิ่มรสชาติเค็มมันอย่างลงตัว
+                </p>
+            </div>
+        </section>
+
+        <!-- Nutrition & Allergens -->
+        <section id="nutrition" class="scroll-mt-20">
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
+                ตารางโภชนาการโดยประมาณ & ข้อมูลผู้แพ้อาหาร
+            </h2>
+            <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-amber-100/70 text-amber-950">
+                            <tr>
+                                <th class="p-4 font-semibold">รายการ (ต่อ 1 ชิ้น ~45-50 กรัม)</th>
+                                <th class="p-4 font-semibold">ไส้ถั่วไข่เค็ม</th>
+                                <th class="p-4 font-semibold">ไส้ฟักไข่เค็ม</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-amber-100 text-stone-700">
+                            <tr>
+                                <td class="p-4 font-medium">พลังงานทั้งหมด</td>
+                                <td class="p-4">~170 - 190 kcal</td>
+                                <td class="p-4">~160 - 180 kcal</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">คาร์โบไฮเดรต</td>
+                                <td class="p-4">22 - 25 g</td>
+                                <td class="p-4">24 - 27 g</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">โปรตีน</td>
+                                <td class="p-4">4 - 5 g</td>
+                                <td class="p-4">3 - 4 g</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">ไขมันทั้งหมด</td>
+                                <td class="p-4">7 - 9 g</td>
+                                <td class="p-4">6 - 8 g</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-red-50/70 border-t border-red-100 text-sm text-red-900">
+                    <strong>คำเตือนสารก่อภูมิแพ้ (อ้างอิงแนวทางประกาศ สธ. 474/2569):</strong> มีส่วนประกอบของ <u>แป้งสาลี (กลูเตน)</u>, <u>ไข่</u>, และอาจมี <u>ถั่วเหลือง/งา</u> หรือ <u>นม</u> ขึ้นอยู่กับสูตรของแต่ละร้าน
+                </div>
+            </div>
+        </section>
+
+        <!-- Storage -->
+        <section id="storage" class="scroll-mt-20">
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-l-4 border-amber-600 pl-4">
+                วิธีเก็บรักษาให้สดใหม่
+            </h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-amber-100">
+                    <div class="text-2xl mb-2">🌡️</div>
+                    <h3 class="font-bold text-amber-900 mb-1">อุณหภูมิห้อง</h3>
+                    <p class="text-sm text-stone-600">เก็บในภาชนะปิดสนิท พ้นแสงแดด ได้นานประมาณ 3–5 วัน (ไม่ใส่วัตถุกันเสีย)</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-amber-100">
+                    <div class="text-2xl mb-2">❄️</div>
+                    <h3 class="font-bold text-amber-900 mb-1">แช่ตู้เย็น</h3>
+                    <p class="text-sm text-stone-600">เก็บในกล่องสุญญากาศในช่องธรรมดา ได้นานประมาณ 7–14 วัน</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-amber-100">
+                    <div class="text-2xl mb-2">🔥</div>
+                    <h3 class="font-bold text-amber-900 mb-1">การอุ่นก่อนรับประทาน</h3>
+                    <p class="text-sm text-stone-600">อุ่นด้วยหม้อทอดไร้น้ำมัน 160°C นาน 3-4 นาที หรือไมโครเวฟ 15-20 วินาที</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-amber-950 text-amber-200/80 py-8 px-4 text-center text-sm mt-12">
+        <p class="font-serif-th text-base text-amber-100 mb-1">สมุดบันทึกระโนด</p>
+        <p>คลังความรู้และวัฒนธรรมอาหารพื้นถิ่น อำเภอระโนด จังหวัดสงขลา</p>
+    </footer>
+
+</body>
+</html>
