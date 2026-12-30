@@ -1,301 +1,417 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ภูมิปัญญาขนมเปี๊ยะระโนด — จ.สงขลา</title>
-    <meta name="description" content="คลังความรู้และสารคดีวัฒนธรรมอาหารเรื่องขนมเปี๊ยะระโนด จังหวัดสงขลา รวบรวมประวัติศาสตร์ กระบวนการผลิต ไส้และหน้าตัดทั้ง 6 ชนิด พร้อมวิธีทำ ตารางโภชนาการ สารก่อภูมิแพ้ตามประกาศ สธ. 474/2569 และวิธีเก็บรักษา">
-    <meta name="keywords" content="ขนมเปี๊ยะระโนด, สงขลา, ไส้ถั่วทองไข่เค็ม, ไส้ฟักเชื่อม, ไส้เผือกกวน, ไส้ถั่วดำ, ไส้งาดำ, ไส้ทุเรียนกวน, ไข่ครอบสงขลา GI, ประกาศ สธ 474">
-
-    <!-- Fonts: Noto Serif Thai + IBM Plex Sans Thai -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        paper: '#F6F2EA',
-                        surface: '#FCFBF8',
-                        ink: '#1F1B18',
-                        muted: '#63584D',
-                        seal: '#8C2D19',
-                        sealSoft: '#F6E4DF',
-                        palm: '#6B512E',
-                        moss: '#3E5A3C',
-                        hairline: '#DDD5C7'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif Thai', 'serif'],
-                        sans: ['IBM Plex Sans Thai', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #F6F2EA;
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(140, 45, 25, 0.055), transparent 36%),
-                radial-gradient(circle at 88% 18%, rgba(107, 81, 46, 0.07), transparent 40%),
-                radial-gradient(circle at 50% 95%, rgba(140, 45, 25, 0.045), transparent 45%);
-            background-attachment: fixed;
-            color: #1F1B18;
-            font-family: 'IBM Plex Sans Thai', sans-serif;
-            font-size: 16.5px;
-            line-height: 1.85;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, h4, .font-serif {
-            font-family: 'Noto Serif Thai', serif;
-        }
-        .rule-top {
-            position: relative;
-            border-top: 1px solid #DDD5C7;
-        }
-        .rule-top::before {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: 0;
-            width: 88px;
-            height: 2px;
-            background: linear-gradient(90deg, #8C2D19, #C48F47, transparent);
-        }
-        .tab-btn[aria-selected="true"], .cat-btn[aria-pressed="true"] {
-            background-color: #1F1B18;
-            color: #F6F2EA;
-            border-color: #1F1B18;
-            box-shadow: 0 6px 16px rgba(31, 27, 24, 0.16);
-        }
-        .editorial-card {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-        .editorial-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 36px -12px rgba(31, 27, 24, 0.14);
-            border-color: #C48F47;
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ภูมิปัญญาขนมเปี๊ยะระโนด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f3ede4;
+      color: #2c1e16;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="antialiased selection:bg-seal selection:text-paper">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Reading Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-hairline/70 pointer-events-none">
-        <div id="reading-progress" class="h-full w-0 bg-seal transition-[width] duration-150"></div>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#f9f5ee]/95 backdrop-blur border-b border-[#e2d6c5]">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-3 h-3 rounded-full bg-[#8f2d14] shrink-0"></span>
+        <h1 id="site-title" class="font-bold text-lg sm:text-xl text-[#2c1e16] truncate">ภูมิปัญญาขนมเปี๊ยะระโนด</h1>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-search-toggle" class="px-3 py-1.5 rounded-full text-xs sm:text-sm bg-[#ede4d6] hover:bg-[#e2d6c5] text-[#4a3527] font-medium transition">
+          ค้นหา
+        </button>
+        <button id="btn-admin" class="px-3 py-1.5 rounded-full text-xs sm:text-sm bg-[#1f1611] hover:bg-[#3a2a21] text-white font-medium transition">
+          ผู้ดูแลระบบ
+        </button>
+        <button id="btn-share" class="px-3 py-1.5 rounded-full text-xs sm:text-sm bg-[#8f2d14] hover:bg-[#73230f] text-white font-medium transition">
+          แชร์
+        </button>
+      </div>
     </div>
 
-    <!-- Sticky Header & Navigation -->
-    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
-        <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
-            <a href="#top" class="flex items-center gap-2.5 shrink-0">
-                <span id="site-logo-slot" class="flex items-center justify-center shrink-0">
-                    <span class="w-2.5 h-2.5 rounded-full bg-seal"></span>
-                </span>
-                <span data-edit-key="siteTitle" class="font-serif font-bold text-base sm:text-lg text-ink tracking-tight">ภูมิปัญญาขนมเปี๊ยะระโนด</span>
-            </a>
+    <!-- Search Bar -->
+    <div id="search-bar" class="hidden max-w-3xl mx-auto px-4 pb-3">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="ค้นหาเนื้อหา เช่น ไส้ถั่วทอง, ไข่เค็ม, การอบ..."
+        class="w-full px-4 py-2 rounded-full border border-[#d6c7b2] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#8f2d14]"
+      />
+    </div>
 
-            <nav aria-label="หมวดหมู่หลัก" class="hidden lg:flex items-center gap-6 text-sm text-muted">
-                <a href="#story" class="hover:text-seal transition-colors">รากเหง้า</a>
-                <a href="#craft" class="hover:text-seal transition-colors">การผลิต</a>
-                <a href="#flavors" class="hover:text-seal transition-colors">ไส้และวิธีทำ</a>
-                <a href="#safety" class="hover:text-seal transition-colors">โภชนาการ &amp; ฉลาก</a>
-                <a href="#storage" class="hover:text-seal transition-colors">การเก็บรักษา</a>
-                <a href="#faq" class="hover:text-seal transition-colors">ถาม-ตอบ</a>
-            </nav>
+    <!-- Category Tabs -->
+    <nav class="max-w-3xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar">
+      <button data-tab="all" class="tab-btn px-4 py-1.5 rounded-full text-sm border border-[#d6c7b2] bg-[#2c1e16] text-white whitespace-nowrap">ทั้งหมด</button>
+      <button data-tab="origin" class="tab-btn px-4 py-1.5 rounded-full text-sm border border-[#d6c7b2] bg-white text-[#4a3527] whitespace-nowrap">รากเหง้า</button>
+      <button data-tab="process" class="tab-btn px-4 py-1.5 rounded-full text-sm border border-[#d6c7b2] bg-white text-[#4a3527] whitespace-nowrap">การผลิต</button>
+      <button data-tab="recipe" class="tab-btn px-4 py-1.5 rounded-full text-sm border border-[#d6c7b2] bg-white text-[#4a3527] whitespace-nowrap">ไส้และวิธีทำ</button>
+      <button data-tab="nutrition" class="tab-btn px-4 py-1.5 rounded-full text-sm border border-[#d6c7b2] bg-white text-[#4a3527] whitespace-nowrap">โภชนาการ &amp; ฉลาก</button>
+    </nav>
+  </header>
 
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" onclick="toggleSearch()" aria-label="เปิดช่องค้นหา" class="px-3 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm text-ink hover:border-ink transition-colors">
-                    ค้นหา
-                </button>
-                <button type="button" onclick="openAdminAccess()" class="px-3 py-1.5 rounded-full border border-palm/40 bg-surface text-xs sm:text-sm text-palm font-medium hover:bg-ink hover:text-paper hover:border-ink transition-colors">
-                    ผู้ดูแลระบบ
-                </button>
-                <button type="button" onclick="sharePage()" class="px-3 py-1.5 rounded-full bg-seal text-paper text-xs sm:text-sm font-medium hover:bg-ink transition-colors">
-                    แชร์
-                </button>
-            </div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- Hero Figure -->
+    <figure class="bg-[#e8e0d3] rounded-2xl overflow-hidden border border-[#dcd1bf] shadow-sm">
+      <div class="w-full aspect-[16/9] bg-[#ebe4d8] flex items-center justify-center p-4">
+        <!-- SVG Illustration of Kanom Pia -->
+        <svg viewBox="0 0 640 360" class="w-full h-full max-w-[540px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพหน้าตัดขนมเปี๊ยะไส้ถั่วทองไข่เค็ม">
+          <defs>
+            <radialGradient id="eggGrad" cx="45%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#ff9d2e" />
+              <stop offset="70%" stop-color="#e05a10" />
+              <stop offset="100%" stop-color="#a83505" />
+            </radialGradient>
+            <radialGradient id="beanGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#f7da74" />
+              <stop offset="75%" stop-color="#d9a528" />
+              <stop offset="100%" stop-color="#b58316" />
+            </radialGradient>
+            <linearGradient id="crustGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f5e7cf" />
+              <stop offset="100%" stop-color="#d6ba91" />
+            </linearGradient>
+          </defs>
+          <!-- Shadow -->
+          <ellipse cx="320" cy="300" rx="200" ry="26" fill="#c9beac" opacity="0.7" />
+          <!-- Outer pastry dome -->
+          <path d="M135,280 C135,110 505,110 505,280 Z" fill="url(#crustGrad)" stroke="#b39268" stroke-width="5" />
+          <!-- Layered pastry rings -->
+          <path d="M160,280 C160,130 480,130 480,280" fill="none" stroke="#e3cba6" stroke-width="6" />
+          <path d="M180,280 C180,150 460,150 460,280" fill="none" stroke="#c8a97e" stroke-width="4" stroke-dasharray="18,8" />
+          <path d="M198,280 C198,165 442,165 442,280" fill="none" stroke="#f0dfc4" stroke-width="5" />
+          <!-- Mung bean filling -->
+          <path d="M210,280 C210,175 430,175 430,280 Z" fill="url(#beanGrad)" stroke="#a37612" stroke-width="3" />
+          <!-- Salted egg yolk -->
+          <circle cx="320" cy="238" r="44" fill="url(#eggGrad)" stroke="#8c2903" stroke-width="3" />
+          <!-- Subtle shine -->
+          <ellipse cx="305" cy="222" rx="14" ry="8" fill="#ffd28a" opacity="0.45" transform="rotate(-25 305 222)" />
+          <!-- Sesame seeds -->
+          <ellipse cx="240" cy="136" rx="4" ry="2.2" fill="#5c3a21" transform="rotate(-20 240 136)" />
+          <ellipse cx="285" cy="126" rx="4" ry="2.2" fill="#5c3a21" transform="rotate(10 285 126)" />
+          <ellipse cx="325" cy="123" rx="4" ry="2.2" fill="#5c3a21" transform="rotate(5 325 123)" />
+          <ellipse cx="368" cy="127" rx="4" ry="2.2" fill="#5c3a21" transform="rotate(-12 368 127)" />
+          <ellipse cx="408" cy="139" rx="4" ry="2.2" fill="#5c3a21" transform="rotate(25 408 139)" />
+        </svg>
+      </div>
+      <figcaption class="px-4 py-3 bg-[#f9f5ee] border-t border-[#e2d6c5] text-sm text-[#5c483a] space-y-1">
+        <p id="hero-caption">ภาพที่ 1 — หน้าตัดขนมเปี๊ยะไส้ถั่วทองไข่เค็ม แสดงเลเยอร์แป้งบางซ้อนชั้นและไข่แดงเค็มตรงกลาง</p>
+        <p id="hero-meta" class="text-xs text-[#7d6858]">อ่านประมาณ 5 นาที • อ.ระโนด จ.สงขลา</p>
+      </figcaption>
+    </figure>
+
+    <!-- Dynamic Articles Container -->
+    <section id="articles-container" class="space-y-4"></section>
+
+    <div id="empty-state" class="hidden text-center py-10 text-[#7d6858]">
+      ไม่พบเนื้อหาที่ค้นหา ลองเปลี่ยนคำค้นหรือเลือกหมวด "ทั้งหมด"
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#eae1d3] border-t border-[#d8cbba] py-5 text-center text-xs text-[#695647]">
+    <p>© 2026 ภูมิปัญญาขนมเปี๊ยะระโนด • อ.ระโนด จ.สงขลา</p>
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[#f9f5ee] rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#d8cbba]">
+      <h2 class="text-lg font-bold text-[#2c1e16] mb-1">เข้าสู่ระบบผู้ดูแล</h2>
+      <p class="text-xs text-[#695647] mb-4">กรอกรหัสผ่านเพื่อแก้ไขหัวข้อและเนื้อหา (รหัสเริ่มต้น: <strong>1234</strong>)</p>
+      <input
+        id="admin-password"
+        type="password"
+        placeholder="กรอกรหัสผ่าน..."
+        class="w-full px-4 py-2 rounded-xl border border-[#d6c7b2] bg-white mb-3 focus:outline-none focus:ring-2 focus:ring-[#8f2d14]"
+      />
+      <p id="login-error" class="hidden text-xs text-red-700 mb-3">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-login-cancel" class="px-4 py-2 rounded-xl text-sm bg-[#e5dac9] text-[#4a3527]">ยกเลิก</button>
+        <button id="btn-login-submit" class="px-4 py-2 rounded-xl text-sm bg-[#8f2d14] text-white font-medium">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[#f9f5ee] rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl border border-[#d8cbba] overflow-hidden">
+      <div class="px-6 py-4 bg-[#2c1e16] text-white flex items-center justify-between">
+        <h2 class="font-bold text-base">แผงควบคุมผู้ดูแลระบบ (Admin)</h2>
+        <button id="btn-admin-close" class="text-sm px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25">ปิด</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div>
+          <label class="block text-sm font-semibold mb-1">ชื่อเว็บไซต์</label>
+          <input id="edit-site-title" type="text" class="w-full px-3 py-2 rounded-xl border border-[#d6c7b2] bg-white text-sm" />
         </div>
-
-        <!-- Horizontal Scrollable Pill Nav Strip (Mobile) -->
-        <nav aria-label="หมวดหมู่เลื่อนแนวนอน" class="lg:hidden border-t border-hairline/70 px-4 py-2 flex items-center gap-2 text-xs text-ink overflow-x-auto no-scrollbar whitespace-nowrap">
-            <a href="#story" class="px-3 py-1 rounded-full bg-surface border border-hairline hover:border-seal">รากเหง้า</a>
-            <a href="#craft" class="px-3 py-1 rounded-full bg-surface border border-hairline hover:border-seal">การผลิต</a>
-            <a href="#flavors" class="px-3 py-1 rounded-full bg-surface border border-hairline hover:border-seal">ไส้และวิธีทำ</a>
-            <a href="#safety" class="px-3 py-1 rounded-full bg-surface border border-hairline hover:border-seal">โภชนาการ &amp; ฉลาก</a>
-            <a href="#storage" class="px-3 py-1 rounded-full bg-surface border border-hairline hover:border-seal">การเก็บรักษา</a>
-            <a href="#faq" class="px-3 py-1 rounded-full bg-surface border border-hairline hover:border-seal">ถาม-ตอบ</a>
-        </nav>
-
-        <!-- Search Drawer -->
-        <div id="search-drawer" class="hidden border-t border-hairline bg-surface px-4 sm:px-5 py-4 shadow-sm">
-            <div class="max-w-3xl mx-auto">
-                <div class="flex items-center gap-2">
-                    <label for="site-search" class="sr-only">ค้นหาข้อมูลขนมเปี๊ยะระโนด</label>
-                    <input id="site-search" type="search" oninput="runSearch()" placeholder="ค้นหา เช่น ถั่วทอง ฟักเชื่อม เผือกกวน งาดำ ทุเรียน ไข่เค็ม..." class="flex-1 px-4 py-2.5 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-seal">
-                    <button type="button" onclick="toggleSearch()" class="px-4 py-2.5 rounded-xl border border-hairline text-sm text-muted hover:text-ink">ปิด</button>
-                </div>
-                <div id="search-results" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-            </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">คำบรรยายภาพที่ 1</label>
+          <input id="edit-hero-caption" type="text" class="w-full px-3 py-2 rounded-xl border border-[#d6c7b2] bg-white text-sm" />
         </div>
-    </header>
+        <hr class="border-[#dfd2c0]" />
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm">จัดการบทความ / หมวดเนื้อหา</h3>
+          <button id="btn-add-article" class="px-3 py-1.5 rounded-lg text-xs bg-[#8f2d14] text-white font-medium">+ เพิ่มบทความ</button>
+        </div>
+        <div id="admin-articles-list" class="space-y-4"></div>
+      </div>
+      <div class="px-6 py-3 bg-[#efe7da] border-t border-[#d8cbba] flex items-center justify-between">
+        <button id="btn-reset-default" class="text-xs text-red-800 underline">รีเซ็ตเป็นค่าเริ่มต้น</button>
+        <div class="flex gap-2">
+          <button id="btn-admin-save" class="px-5 py-2 rounded-xl text-sm bg-[#8f2d14] hover:bg-[#73230f] text-white font-medium">บันทึกการเปลี่ยนแปลง</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <main id="top" class="max-w-6xl mx-auto px-5">
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2c1e16] text-white text-sm shadow-lg"></div>
 
-        <!-- HERO -->
-        <section class="pt-12 pb-14 md:pt-16 md:pb-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-                <div class="lg:col-span-7">
-                    <div class="inline-flex flex-wrap items-center gap-2 text-xs text-seal font-medium mb-4">
-                        <span class="px-2.5 py-0.5 rounded-full bg-sealSoft">คลังความรู้โครงงาน</span>
-                        <span class="text-muted">อ.ระโนด จ.สงขลา</span>
-                        <span class="text-muted">•</span>
-                        <span class="text-muted">อัปเดตธันวาคม ๒๕๖๙</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.24] tracking-tight mb-5">
-                        <span data-edit-key="heroTitleMain">ภูมิปัญญาขนมเปี๊ยะระโนด</span><br>
-                        <span data-edit-key="heroTitleSub" class="font-normal italic text-palm">จากชุมชนริมคลองสู่รสชาติร่วมสมัย</span>
-                    </h1>
-                    <p data-edit-key="heroSubtitle" class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                        รวบรวมประวัติศาสตร์ เทคนิคการรีดแป้งสองชั้น หน้าตัดและวิธีทำขนมเปี๊ยะทั้ง ๖ ไส้ ข้อมูลโภชนาการ สารก่อภูมิแพ้ตามประกาศ สธ. ๔๗๔/๒๕๖๙ และการเก็บรักษาอย่างถูกต้อง
-                    </p>
-                    <p id="share-toast" class="hidden mt-4 text-xs font-medium text-moss"></p>
-                </div>
+  <script>
+    const STORAGE_KEY = 'ranod_pia_data_v1';
 
-                <div class="lg:col-span-5 lg:border-l lg:border-hairline lg:pl-8">
-                    <dl class="grid grid-cols-3 lg:grid-cols-1 gap-4 text-sm">
-                        <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between border-b border-hairline pb-3">
-                            <dt class="text-muted">ต้นตำรับที่มีบันทึก</dt>
-                            <dd class="font-semibold text-ink">พ.ศ. ๒๔๙๖</dd>
-                        </div>
-                        <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between border-b border-hairline pb-3">
-                            <dt class="text-muted">อายุเก็บทำสด (นอกตู้เย็น)</dt>
-                            <dd class="font-semibold text-ink">๓–๔ วัน*</dd>
-                        </div>
-                        <div class="flex flex-col lg:flex-row lg:items-baseline lg:justify-between">
-                            <dt class="text-muted">กฎหมายฉลากบังคับใช้</dt>
-                            <dd class="font-semibold text-seal">สธ. ๔๗๔/๒๕๖๙</dd>
-                        </div>
-                    </dl>
-                </div>
-            </div>
+    const DEFAULT_DATA = {
+      siteTitle: 'ภูมิปัญญาขนมเปี๊ยะระโนด',
+      heroCaption: 'ภาพที่ 1 — หน้าตัดขนมเปี๊ยะไส้ถั่วทองไข่เค็ม แสดงเลเยอร์แป้งบางซ้อนชั้นและไข่แดงเค็มตรงกลาง',
+      articles: [
+        {
+          id: 'a1',
+          category: 'origin',
+          categoryLabel: 'รากเหง้า',
+          title: 'ความเป็นมาของขนมเปี๊ยะระโนด',
+          body: 'ขนมเปี๊ยะระโนดเป็นขนมพื้นบ้านที่มีรากฐานจากวัฒนธรรมจีนฮกเกี้ยนและชุมชนท้องถิ่นในอำเภอระโนด จังหวัดสงขลา สืบทอดกันมาหลายรุ่นจนกลายเป็นของฝากสำคัญประจำอำเภอ นิยมใช้ในงานมงคล งานไหว้พระจันทร์ และเทศกาลสำคัญต่างๆ'
+        },
+        {
+          id: 'a2',
+          category: 'process',
+          categoryLabel: 'การผลิต',
+          title: 'หัวใจของแป้งบางซ้อนชั้นและการอบควันเทียน',
+          body: 'ความโดดเด่นอยู่ที่การทำแป้ง 2 ชั้น คือ "แป้งนอก" (ผสมน้ำกับน้ำมัน) และ "แป้งใน" (ผสมน้ำมันล้วน) นำมาห่อและรีดพับซ้อนกันหลายรอบเพื่อให้ได้ชั้นแป้งที่บางกรอบนุ่ม เมื่ออบสุกแล้วจึงนำไปอบควันเทียนเพื่อเพิ่มกลิ่นหอมอันเป็นเอกลักษณ์'
+        },
+        {
+          id: 'a3',
+          category: 'recipe',
+          categoryLabel: 'ไส้และวิธีทำ',
+          title: 'ไส้ถั่วทองกวนและไข่แดงเค็ม',
+          body: 'ใช้ถั่วเขียวเราะเปลือกนึ่งสุกนำมาบดและกวนกับน้ำตาลทราย กะทิ หรือน้ำมันพืชจนเนียนนุ่ม ปั้นห่อไข่แดงเค็มที่ล้างทำความสะอาดและอบให้หอมพอดี จากนั้นห่อด้วยแป้งสองชั้น ทาไข่แดงผสมน้ำด้านบน แล้วนำเข้าเตาอบจนสีเหลืองทอง'
+        },
+        {
+          id: 'a4',
+          category: 'nutrition',
+          categoryLabel: 'โภชนาการ & ฉลาก',
+          title: 'การเก็บรักษาและข้อมูลโภชนาการเบื้องต้น',
+          body: 'ขนมเปี๊ยะโฮมเมดที่ปราศจากวัตถุกันเสียสามารถเก็บในอุณหภูมิห้องที่แห้งและเย็นได้ประมาณ 5–7 วัน และเก็บในตู้เย็นได้นาน 2 สัปดาห์ ข้อมูลบนฉลากควรระบุส่วนประกอบสำคัญ ได้แก่ แป้งสาลี ถั่วเขียว ไข่เค็ม น้ำตาล และวันผลิต/วันหมดอายุให้ชัดเจน'
+        }
+      ]
+    };
 
-            <!-- Hero Image / SVG Container -->
-            <figure class="mt-10">
-                <div id="hero-visual-container" class="w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-[#EFE9DD] border border-hairline shadow-xl flex items-center justify-center relative"></div>
-                <figcaption class="mt-3 text-xs sm:text-sm text-muted flex flex-col sm:flex-row sm:justify-between gap-1">
-                    <span>ภาพที่ ๑ — หน้าตัดขนมเปี๊ยะไส้ถั่วทองไข่เค็ม แสดงเลเยอร์แป้งบางซ้อนชั้นและไข่แดงเค็มตรงกลาง</span>
-                    <span class="text-palm shrink-0">อ่านประมาณ ๕ นาที • อ.ระโนด จ.สงขลา</span>
-                </figcaption>
-            </figure>
-        </section>
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.articles)) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
 
-        <!-- SECTION 1: รากเหง้าที่ริมคลองระโนด -->
-        <section id="story" class="reveal py-14 rule-top grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
-            <div class="md:col-span-4 space-y-5">
-                <div>
-                    <p class="text-xs uppercase tracking-widest text-seal font-semibold">01 / Heritage</p>
-                    <h2 data-edit-key="heritageHeading" class="text-2xl sm:text-3xl font-bold mt-1">รากเหง้าที่ริมคลองระโนด</h2>
-                </div>
-                <aside class="pl-4 border-l-2 border-seal text-sm text-ink/90 italic leading-relaxed">
-                    <span data-edit-key="heritageQuote">“ขนมเปี๊ยะระโนดไม่ใช่เพียงของฝาก แต่เป็นมรดกทางวัฒนธรรมที่ผูกโยงชุมชนชาวไทยเชื้อสายจีนเข้ากับวัตถุดิบพื้นถิ่นคาบสมุทรสทิงพระ”</span>
-                    <span class="block not-italic text-xs text-muted mt-1">— สาระสำคัญจากงานวิจัยท้องถิ่น (สกสว.)</span>
-                </aside>
-            </div>
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
 
-            <div class="md:col-span-8 space-y-5 text-ink/90">
-                <p data-edit-key="heritageP1">
-                    อำเภอระโนด จังหวัดสงขลา ตั้งอยู่บนคาบสมุทรสทิงพระระหว่างทะเลสาบสงขลากับอ่าวไทย ชุมชนริมคลองระโนดในอดีตเป็นศูนย์กลางการค้าขายของชาวไทยเชื้อสายจีน ซึ่งนำภูมิปัญญาการทำขนมเปี๊ยะเข้ามาผสมผสานกับวัตถุดิบท้องถิ่นอย่างถั่วเขียว น้ำมันพืช งา และไข่เป็ดจากพื้นที่ลุ่มน้ำ
-                </p>
-                <p data-edit-key="heritageP2">
-                    จุดเด่นของขนมเปี๊ยะระโนดอยู่ที่เปลือกแป้งบางซ้อนชั้น ไม่ร่วนแตกง่าย หอมกลิ่นควันเทียนอ่อนๆ และรสไส้ที่กลมกล่อมไม่หวานจัดจนเลี่ยน จึงนิยมใช้เป็นของฝากประจำอำเภอและขนมมงคลในเทศกาลสำคัญ เช่น ตรุษจีน สารทจีน และงานแต่งงาน
-                </p>
-                <div class="text-sm text-muted bg-surface border border-hairline p-4">
-                    <h3 class="font-bold text-ink text-sm mb-1">เกร็ดวัตถุดิบท้องถิ่น: ไข่แดงเค็ม</h3>
-                    <p>
-                        พื้นที่คาบสมุทรสทิงพระเป็นแหล่งเลี้ยงเป็ดไล่ทุ่งตามธรรมชาติรอบทะเลสาบสงขลา ทำให้ได้ไข่เป็ดที่มีไข่แดงสีแดงสดและมัน ซึ่งเป็นวัตถุดิบสำคัญในการนำมาดองทำไข่แดงเค็มสำหรับไส้ขนมเปี๊ยะ รวมถึงนำไปทำไข่ครอบสงขลา GI ของจังหวัดด้วย
-                    </p>
-                </div>
-            </div>
-        </section>
+    let appData = loadData();
+    let activeTab = 'all';
+    let searchQuery = '';
 
-        <!-- SECTION 2: กระบวนการผลิตและแผนภาพ -->
-        <section id="craft" class="reveal py-14 rule-top space-y-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-                <div class="max-w-2xl">
-                    <p class="text-xs uppercase tracking-widest text-seal font-semibold">02 / Craft &amp; Process</p>
-                    <h2 class="text-2xl sm:text-3xl font-bold mt-1">ขั้นตอนการทำแป้งสองชั้นและการอบควันเทียน</h2>
-                    <p class="text-muted mt-1">เลือกขั้นตอนเพื่ออ่านรายละเอียดและจุดควบคุมคุณภาพของช่างทำขนม</p>
-                </div>
-                <div id="craft-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="ขั้นตอนการผลิต"></div>
-            </div>
+    const CAT_LABELS = {
+      origin: 'รากเหง้า',
+      process: 'การผลิต',
+      recipe: 'ไส้และวิธีทำ',
+      nutrition: 'โภชนาการ & ฉลาก'
+    };
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <div class="lg:col-span-7 bg-surface border border-hairline p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-                    <div>
-                        <p id="craft-step-label" class="text-xs font-semibold text-seal uppercase tracking-wider"></p>
-                        <h3 id="craft-step-title" class="text-2xl font-bold mt-1 mb-3"></h3>
-                        <p id="craft-step-desc" class="text-ink/90"></p>
-                    </div>
-                    <p id="craft-step-tip" class="mt-6 pt-4 border-t border-hairline text-sm text-moss font-medium"></p>
-                </div>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
 
-                <div class="lg:col-span-5 bg-surface border border-hairline p-5 flex flex-col justify-center shadow-sm">
-                    <svg viewBox="0 0 380 220" class="w-full h-auto" role="img" aria-label="แผนภาพวงจรการผลิตขนมเปี๊ยะระโนด">
-                        <rect x="12" y="18" width="166" height="68" rx="6" fill="#F6F2EA" stroke="#8C2D19" stroke-width="1.4"/>
-                        <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">๑. กวนไส้ &amp; ไข่เค็ม</text>
-                        <text x="95" y="67" text-anchor="middle" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">แช่ถั่วข้ามคืน อบไข่ให้สุก</text>
-                        <line x1="178" y1="52" x2="202" y2="52" stroke="#8C2D19" stroke-width="1.8"/>
-                        <rect x="202" y="18" width="166" height="68" rx="6" fill="#F6F2EA" stroke="#6B512E" stroke-width="1.4"/>
-                        <text x="285" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">๒. รีดแป้ง ๒ ชั้น</text>
-                        <text x="285" y="67" text-anchor="middle" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">แป้งนอกห่อแป้งในม้วนซ้ำ</text>
-                        <line x1="285" y1="86" x2="285" y2="128" stroke="#6B512E" stroke-width="1.8"/>
-                        <rect x="202" y="128" width="166" height="68" rx="6" fill="#F6F2EA" stroke="#6B512E" stroke-width="1.4"/>
-                        <text x="285" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">๓. ห่อ &amp; อบสุก</text>
-                        <text x="285" y="177" text-anchor="middle" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">๑๕๐–๑๘๐°C ตามขนาดชิ้น</text>
-                        <line x1="202" y1="162" x2="178" y2="162" stroke="#8C2D19" stroke-width="1.8"/>
-                        <rect x="12" y="128" width="166" height="68" rx="6" fill="#F6E4DF" stroke="#8C2D19" stroke-width="1.4"/>
-                        <text x="95" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#8C2D19" font-family="IBM Plex Sans Thai, sans-serif">๔. อบควันเทียน</text>
-                        <text x="95" y="177" text-anchor="middle" font-size="11" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">พักเย็นสนิท ปิดฝาข้ามคืน</text>
-                    </svg>
-                    <p class="text-xs text-muted mt-3 text-center">แผนภาพสรุปจังหวะการผลิตเพื่อลดความชื้นและคงชั้นแป้งบาง</p>
-                </div>
-            </div>
-        </section>
+    function renderSite() {
+      document.getElementById('site-title').textContent = appData.siteTitle;
+      document.title = appData.siteTitle;
+      document.getElementById('hero-caption').textContent = appData.heroCaption;
 
-        <!-- SECTION 3: คลังรสชาติ หน้าตัด และวิธีทำทั้ง 6 ไส้ -->
-        <section id="flavors" class="reveal py-14 rule-top space-y-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-                <div>
-                    <p class="text-xs uppercase tracking-widest text-seal font-semibold">03 / Cross-Section &amp; Recipes</p>
-                    <h2 class="text-2xl sm:text-3xl font-bold mt-1">คลังรสชาติ หน้าตัด และวิธีทำ (<span id="flavor-count">6</span> ชนิด)</h2>
-                    <p class="text-muted mt-1">เลือกประเภทไส้เพื่อดูรายละเอียดวัตถุดิบ ภาพหน้าตัด และขั้นตอนการทำทีละขั้น</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 text-sm">
-                    <button type="button" data-cat="all" aria-pressed="true" onclick="setFlavorCat('all')" class="cat-btn px-3.5 py-1.5 rounded-full border border-hairline bg-surface hover:border-ink transition-colors">ทั้งหมด</button>
-                    <button type="button" data-cat="classic" aria-pressed="false" onclick="setFlavorCat('classic')" class="cat-btn px-3.5 py-1.5 rounded-full border border-hairline bg-surface hover:border-ink transition-colors">ไส้ดั้งเดิม</button>
-                    <button type="button" data-cat="egg" aria-pressed="false" onclick="setFlavorCat('egg')" class="cat-btn px-3.5 py-1.5 rounded-full border border-hairline bg-surface hover:border-ink transition-colors">มีไข่เค็ม</button>
-                </div>
-            </div>
+      const container = document.getElementById('articles-container');
+      const empty = document.getElementById('empty-state');
+      container.innerHTML = '';
 
-            <div id="flavor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = appData.articles.filter(item => {
+        const matchTab = activeTab === 'all' || item.category === activeTab;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.body.toLowerCase().includes(q) ||
+          (item.categoryLabel || '').toLowerCase().includes(q);
+        return matchTab && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'bg-[#f9f5ee] rounded-2xl p-5 border border-[#dfd2c0] shadow-sm space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#ede2d2] text-[#7a341d]">${escapeHtml(CAT_LABELS[item.category] || item.categoryLabel || 'ทั่วไป')}</span>
+          </div>
+          <h2 class="text-lg font-bold text-[#2c1e16]">${escapeHtml(item.title)}</h2>
+          <p class="text-[15px] leading-relaxed text-[#433328] whitespace-pre-line">${escapeHtml(item.body)}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-4 py-1.5 rounded-full text-sm border border-[#d6c7b2] bg-white text-[#4a3527] whitespace-nowrap';
+        });
+        btn.className = 'tab-btn px-4 py-1.5 rounded-full text-sm border border-[#2c1e16] bg-[#2c1e16] text-white whitespace-nowrap';
+        renderSite();
+      });
+    });
+
+    // Search
+    document.getElementById('btn-search-toggle').addEventListener('click', () => {
+      const bar = document.getElementById('search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input').focus();
+      }
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderSite();
+    });
+
+    // Share
+    document.getElementById('btn-share').addEventListener('click', async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: appData.siteTitle, url });
+          return;
+        } catch (e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('คัดลอกลิงก์เว็บไซต์แล้ว');
+      } catch (e) {
+        showToast('คัดลอกลิงก์จากแถบด้านบนได้เลยครับ');
+      }
+    });
+
+    // Admin Login
+    const loginModal = document.getElementById('login-modal');
+    const adminModal = document.getElementById('admin-modal');
+    const passInput = document.getElementById('admin-password');
+    const loginError = document.getElementById('login-error');
+
+    document.getElementById('btn-admin').addEventListener('click', () => {
+      passInput.value = '';
+      loginError.classList.add('hidden');
+      loginModal.classList.remove('hidden');
+      passInput.focus();
+    });
+
+    document.getElementById('btn-login-cancel').addEventListener('click', () => {
+      loginModal.classList.add('hidden');
+    });
+
+    function checkAdminLogin() {
+      if (passInput.value === '1234') {
+        loginModal.classList.add('hidden');
+        openAdminDashboard();
+      } else {
+        loginError.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('btn-login-submit').addEventListener('click', checkAdminLogin);
+    passInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkAdminLogin();
+    });
+
+    function openAdminDashboard() {
+      document.getElementById('edit-site-title').value = appData.siteTitle;
+      document.getElementById('edit-hero-caption').value = appData.heroCaption;
+      renderAdminArticles();
+      adminModal.classList.remove('hidden');
+    }
+
+    function renderAdminArticles() {
+      const list = document.getElementById('admin-articles-list');
+      list.innerHTML = '';
+      appData.articles.forEach((art, idx) => {
+        const box = document.createElement('div');
+        box.className = 'p-4 rounded-xl bg-white border border-[#dfd2c0] space-y-2';
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <select data-idx="${idx}" class="adm-cat px-2 py-1 rounded-lg border border-[#d6c7b2] text-xs bg-[#f9f5ee]">
+              <option value="origin" ${art.category === 'origin' ? 'selected' : ''}>รากเหง้า</option>
+              <option value="process" ${art.category === 'process' ? 'selected' : ''}>การผลิต</option>
+              <option value="recipe" ${art.category === 'recipe' ? 'selected' : ''}>ไส้และวิธีทำ</option>
+              <option value="nutrition" ${art.category === 'nutrition' ? 'selected' : ''}>โภชนาการ & ฉลาก</option>
+            </select>
+            <button data-idx="${idx}" class="adm-del text-xs text-red-700 hover:underline">ลบ</button>
+          </div>
+          <input data-idx="${idx}" type="text" value="${escapeHtml(art.title)}" class="adm-title w-full px-3 py-1.5 rounded-lg border border-[#d6c7b2] text-sm font-semibold" placeholder="หัวข้อบทความ" />
+          <textarea data-idx="${idx}" rows="3" class="adm-body w-full px-3 py-1.5 rounded-lg border border-[#d6c7b2] text-sm" placeholder="เนื้อหา...">${escapeHtml(art.body)}</textarea>
+        `;
+        list.appendChild(box);
+      });
+
+      list.querySelectorAll('.adm-cat').forEach(el => {
+        el.addEventListener('change', e => {
+          const i = Number(e.target.dataset.idx);
+          appData.articles[i].category = e.target.value;
+          appData.articles[i].categoryLabel = CAT_LABELS[e.target.value];
+        });
+      });
+      list.querySelectorAll('.adm-title').forEach(el => {
+        el.addEventListener('input', e => {
+          appData.articles[Number(e.target.dataset.idx
