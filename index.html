@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
-<script>
-window.addEventListener('error', e => {
-  const p = document.createElement('p');
-  p.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:999;background:#b00;color:#fff;padding:12px';
-  p.textContent = e.message + ' (บรรทัด ' + e.lineno + ')';
-  document.documentElement.appendChild(p);
-});
-</script>
-    <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ภูมิปัญญาขนมเปี๊ยะ — จากชุมชนริมคลองสู่มาตรฐานอาหารร่วมสมัย</title>
@@ -61,31 +53,17 @@ window.addEventListener('error', e => {
             line-height: 1.85;
             overflow-x: hidden;
         }
-        h1, h2, h3, h4, .font-serif {
-            font-family: 'Noto Serif Thai', serif;
-        }
-        section[id] {
-            scroll-margin-top: 7.5rem;
-        }
-        .rule-top {
-            position: relative;
-            border-top: 1px solid #DDD5C7;
-        }
+        h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif Thai', serif; }
+        section[id] { scroll-margin-top: 7.5rem; }
+        .rule-top { position: relative; border-top: 1px solid #DDD5C7; }
         .rule-top::before {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: 0;
-            width: 88px;
-            height: 2px;
+            content: ''; position: absolute; top: -1px; left: 0; width: 88px; height: 2px;
             background: linear-gradient(90deg, #8C2D19, #C48F47, transparent);
         }
         .tab-btn[aria-selected="true"],
         .cat-btn[aria-pressed="true"],
         .admin-tab[aria-selected="true"] {
-            background-color: #1F1B18;
-            color: #F6F2EA;
-            border-color: #1F1B18;
+            background-color: #1F1B18; color: #F6F2EA; border-color: #1F1B18;
             box-shadow: 0 6px 16px rgba(31, 27, 24, 0.16);
         }
         .editorial-card {
@@ -100,9 +78,7 @@ window.addEventListener('error', e => {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
         }
-        .hero-float {
-            animation: heroFloat 6.5s ease-in-out infinite;
-        }
+        .hero-float { animation: heroFloat 6.5s ease-in-out infinite; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         details > summary { list-style: none; }
@@ -136,15 +112,9 @@ window.addEventListener('error', e => {
             </nav>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" onclick="toggleSearch()" aria-label="เปิดช่องค้นหา" class="px-3 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm text-ink hover:border-ink transition-colors">
-                    ค้นหา
-                </button>
-                <button type="button" id="admin-toggle-btn" onclick="openAdminAccess()" class="px-3 py-1.5 rounded-full border border-palm/40 bg-surface text-xs sm:text-sm text-palm font-medium hover:bg-ink hover:text-paper hover:border-ink transition-colors">
-                    ผู้ดูแลระบบ
-                </button>
-                <button type="button" onclick="sharePage()" class="px-3 py-1.5 rounded-full bg-seal text-paper text-xs sm:text-sm font-medium hover:bg-ink transition-colors">
-                    แชร์
-                </button>
+                <button type="button" onclick="toggleSearch()" aria-label="เปิดช่องค้นหา" class="px-3 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm text-ink hover:border-ink transition-colors">ค้นหา</button>
+                <button type="button" id="admin-toggle-btn" onclick="openAdminAccess()" class="px-3 py-1.5 rounded-full border border-palm/40 bg-surface text-xs sm:text-sm text-palm font-medium hover:bg-ink hover:text-paper hover:border-ink transition-colors">ผู้ดูแลระบบ</button>
+                <button type="button" onclick="sharePage()" class="px-3 py-1.5 rounded-full bg-seal text-paper text-xs sm:text-sm font-medium hover:bg-ink transition-colors">แชร์</button>
             </div>
         </div>
 
@@ -172,7 +142,6 @@ window.addEventListener('error', e => {
     </header>
 
     <main id="top" class="max-w-6xl mx-auto px-5">
-
         <!-- HERO -->
         <section class="pt-12 pb-14 md:pt-16 md:pb-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
@@ -230,7 +199,6 @@ window.addEventListener('error', e => {
                     <span class="block not-italic text-xs text-muted mt-1">— สาระสำคัญจากงานวิจัย RDG5250087 (สกสว.)</span>
                 </aside>
             </div>
-
             <div class="md:col-span-8 space-y-5 text-ink/90">
                 <p id="heritage-p1"></p>
                 <p id="heritage-p2"></p>
@@ -267,21 +235,15 @@ window.addEventListener('error', e => {
                         <rect x="12" y="18" width="166" height="68" rx="6" fill="#F6F2EA" stroke="#8C2D19" stroke-width="1.4"/>
                         <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">๑. กวนไส้ &amp; ไข่เค็ม</text>
                         <text x="95" y="67" text-anchor="middle" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">แช่ถั่วข้ามคืน อบไข่ให้สุก</text>
-
                         <line x1="178" y1="52" x2="202" y2="52" stroke="#8C2D19" stroke-width="1.8"/>
-
                         <rect x="202" y="18" width="166" height="68" rx="6" fill="#F6F2EA" stroke="#6B512E" stroke-width="1.4"/>
                         <text x="285" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">๒. รีดแป้ง ๒ ชั้น</text>
                         <text x="285" y="67" text-anchor="middle" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">แป้งนอกห่อแป้งในม้วนซ้ำ</text>
-
                         <line x1="285" y1="86" x2="285" y2="128" stroke="#6B512E" stroke-width="1.8"/>
-
                         <rect x="202" y="128" width="166" height="68" rx="6" fill="#F6F2EA" stroke="#6B512E" stroke-width="1.4"/>
                         <text x="285" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">๓. ห่อ &amp; อบสุก</text>
                         <text x="285" y="177" text-anchor="middle" font-size="11" fill="#63584D" font-family="IBM Plex Sans Thai, sans-serif">๑๕๐–๑๘๐°C ตามขนาดชิ้น</text>
-
                         <line x1="202" y1="162" x2="178" y2="162" stroke="#8C2D19" stroke-width="1.8"/>
-
                         <rect x="12" y="128" width="166" height="68" rx="6" fill="#F6E4DF" stroke="#8C2D19" stroke-width="1.4"/>
                         <text x="95" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#8C2D19" font-family="IBM Plex Sans Thai, sans-serif">๔. อบควันเทียน</text>
                         <text x="95" y="177" text-anchor="middle" font-size="11" fill="#1F1B18" font-family="IBM Plex Sans Thai, sans-serif">พักเย็นสนิท ปิดฝาข้ามคืน</text>
@@ -306,9 +268,7 @@ window.addEventListener('error', e => {
                         <button type="button" data-cat="local" aria-pressed="false" onclick="setFlavorCat('local')" class="cat-btn px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs">วัตถุดิบถิ่น</button>
                         <button type="button" data-cat="modern" aria-pressed="false" onclick="setFlavorCat('modern')" class="cat-btn px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs">ร่วมสมัย</button>
                     </div>
-                    <button type="button" id="view-toggle-btn" onclick="toggleFlavorView()" class="px-3.5 py-1.5 rounded-full border border-seal text-seal text-xs font-medium hover:bg-seal hover:text-paper transition-colors">
-                        มุมมองตาราง
-                    </button>
+                    <button type="button" id="view-toggle-btn" onclick="toggleFlavorView()" class="px-3.5 py-1.5 rounded-full border border-seal text-seal text-xs font-medium hover:bg-seal hover:text-paper transition-colors">มุมมองตาราง</button>
                 </div>
             </div>
 
@@ -332,4 +292,9 @@ window.addEventListener('error', e => {
         <!-- SECTION 04: Nutrition & Allergen Compliance -->
         <section id="safety" class="py-14 rule-top space-y-8">
             <div class="max-w-3xl">
-                <p class="text-xs uppercase tracking-widest text-seal font-semibold">04 / Nutritio
+                <p class="text-xs uppercase tracking-widest text-seal font-semibold">04 / Nutrition &amp; Allergen Compliance</p>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">โภชนาการ สารก่อภูมิแพ้ (สธ. ๔๗๔/๒๕๖๙) และการเก็บรักษา</h2>
+                <p class="text-muted mt-1">สรุปแนวทางอ่านฉลาก โภชนาการโดยประมาณ และการเก็บรักษาขนมเปี๊ยะทำสดอย่างปลอดภัย</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:
