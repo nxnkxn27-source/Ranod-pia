@@ -1,0 +1,23 @@
+const $=id=>document.getElementById(id);
+const text={'hero-badge':'สารคดีวัฒนธรรมอาหาร','hero-updated':'อัปเดต ธ.ค. 2569','hero-title-main':'ภูมิปัญญาขนมเปี๊ยะระโนด','hero-title-sub':'จากชุมชนริมคลองสู่มาตรฐานอาหารร่วมสมัย','hero-subtitle':'คลังความรู้ท้องถิ่นอำเภอระโนด จังหวัดสงขลา','heritage-heading':'รากเหง้าที่ริมคลองระโนด','heritage-quote':'ขนมเปี๊ยะระโนดเป็นผลผลิตของวิถีเกษตรกรรมคาบสมุทรสทิงพระ','heritage-p1':'ชุมชนการค้าริมคลองระโนดและตำบลปากแตระนำการทำขนมแบบจีนมาผสมกับวัตถุดิบพื้นถิ่น เกิดเป็นแป้งบางซ้อนชั้นหอมควันเทียน','heritage-p2':'ไข่แดงเค็มจากเป็ดรอบทะเลสาบสงขลามีสีแดงสดและมัน','heritage-note':'ในบุญสารทเดือนสิบ ขนมเปี๊ยะมักใช้เป็นของฝากในชุมชน'};
+for(const k in text)$(k).textContent=text[k];
+$('hero-svg-container').innerHTML='<svg viewBox="0 0 800 320" class="w-full h-full" role="img" aria-label="หน้าตัดขนมเปี๊ยะ"><path d="M180 258C180 120 620 120 620 258Z" fill="#E8D8BE"/><path d="M245 258C245 170 555 170 555 258Z" fill="#DFAA38"/><circle cx="400" cy="222" r="42" fill="#8C2D19"/></svg>';
+const steps=[['กวนไส้และเตรียมไข่เค็ม','แช่ถั่วเขียวซีกข้ามคืน นึ่ง บด กวนกับน้ำตาลและน้ำมันด้วยไฟอ่อน แล้วอบไข่แดงเค็มพอสุก','คุมความชื้นของไส้'],['รีดแป้งสองชั้น','ห่อแป้งชั้นในด้วยแป้งชั้นนอก รีดและม้วนซ้ำ 2 รอบ','คลุมผ้าชื้นกันแป้งแห้ง'],['ห่อและอบ','ห่อไส้ให้สนิท อบ 150–180°C ตามขนาดชิ้น','คุมไฟไม่ให้ขนมปริ'],['พักเย็นและอบควันเทียน','พักจนเย็นสนิท แล้วอบควันเทียนในภาชนะปิด','ห้ามปิดฝาขณะยังอุ่น']];
+function step(i){const [t,d,tip]=steps[i];$('craft-step-label').textContent='ขั้นที่ '+(i+1);$('craft-step-title').textContent=t;$('craft-step-desc').textContent=d;$('craft-step-tip').textContent='จุดควบคุมคุณภาพ: '+tip;[...$('craft-tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));}
+steps.forEach((_,i)=>{const b=document.createElement('button');b.className='tab-btn px-3.5 py-1.5 rounded-full border border-hairline text-xs';b.textContent='ขั้นที่ '+(i+1);b.onclick=()=>step(i);$('craft-tabs').append(b)});step(0);
+const labels={classic:'ดั้งเดิม',local:'วัตถุดิบถิ่น',modern:'ร่วมสมัย'};
+const flavors=[['ถั่วทองไข่เค็ม','classic','ถั่วกวนเนียนห่อไข่แดงเค็ม','หวานมันตัดเค็ม'],['ฟักเชื่อมไข่เค็ม','classic','ฟักเชื่อม งาขาว และไข่แดงเค็ม','สูตรดั้งเดิม (มีงา)'],['เผือกกวนหอม','classic','เผือกนึ่งบดกวนเนื้อนุ่ม','หอมเผือก'],['งาดำคั่ว','local','งาดำคั่วบด','มีสารก่อภูมิแพ้: งา'],['ตาลโตนดสทิงพระ','local','น้ำตาลโตนดกับถั่วกวน','หอมคาราเมล'],['ทุเรียนกวนไข่เค็ม','modern','ทุเรียนกวนกับไข่แดงเค็ม','รสร่วมสมัย']];
+let cat='all',table=false;
+function draw(){const list=flavors.filter(f=>cat==='all'||f[1]===cat);$('flavor-count').textContent=list.length;
+$('flavor-cards').classList.toggle('hidden',table);$('flavor-table-wrap').classList.toggle('hidden',!table);
+$('flavor-cards').innerHTML=list.map(f=>`<article class="bg-surface border border-hairline rounded-2xl p-5"><h3 class="text-lg font-bold">${f[0]}</h3><p>${f[2]}</p><p class="text-xs text-palm">${f[3]}</p></article>`).join('');
+$('flavor-table-body').innerHTML=list.map(f=>`<tr><td class="p-3">${f[0]}</td><td class="p-3">${labels[f[1]]}</td><td class="p-3">${f[2]}</td><td class="p-3">${f[3]}</td></tr>`).join('');}
+function setFlavorCat(c){cat=c;document.querySelectorAll('.cat-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));draw()}
+function toggleFlavorView(){table=!table;$('view-toggle-btn').textContent=table?'มุมมองการ์ด':'มุมมองตาราง';draw()}
+draw();
+const shops=[['ลิ่มไทยฮ่วน','ร้านระบุว่าเปิดตั้งแต่ พ.ศ. 2496'],['กลุ่มขนมเปี๊ยะปากแตระ','แหล่งผลิตชุมชน ต.ปากแตระ'],['แม่หนอม','ไส้ถั่วทองไข่เค็มและฟักเชื่อม'],['จุฬาวรรณ','ไส้กวนเนียน เหมาะเป็นของฝาก'],['สงวนศรี','สูตรดั้งเดิม'],['โกแม็กซ์','ไส้ร่วมสมัย ขนาดพอดีคำ']];
+$('directory-list').innerHTML=shops.map(d=>`<article class="bg-surface border border-hairline rounded-2xl p-5"><h3 class="font-bold">${d[0]}</h3><p class="text-sm">${d[1]}</p></article>`).join('');
+function toggleSearch(){$('search-drawer').classList.toggle('hidden')}
+function runSearch(){const q=$('site-search').value.trim();$('search-results').innerHTML=!q?'':[...flavors.map(f=>[f[0],'flavors']),...shops.map(d=>[d[0],'directory'])].filter(x=>x[0].includes(q)).map(x=>`<a class="p-3 border border-hairline rounded-xl" href="#${x[1]}">${x[0]}</a>`).join('')||'ไม่พบข้อมูล'}
+function sharePage(){const t=$('share-toast');const done=m=>{t.textContent=m;t.classList.remove('hidden');alert(m)};navigator.clipboard?navigator.clipboard.writeText(location.href).then(()=>done('คัดลอกลิงก์แล้ว'),()=>done('คัดลอกจากแถบที่อยู่ได้เลย')):done('คัดลอกจากแถบที่อยู่ได้เลย')}
+addEventListener('scroll',()=>{const d=document.documentElement;$('reading-progress').style.width=d.scrollTop/(d.scrollHeight-d.clientHeight)*100+'%'},{passive:true});
