@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
-<head>
+<script>
+window.addEventListener('error', e => {
+  const p = document.createElement('p');
+  p.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:999;background:#b00;color:#fff;padding:12px';
+  p.textContent = e.message + ' (บรรทัด ' + e.lineno + ')';
+  document.documentElement.appendChild(p);
+});
+</script>
+    <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ภูมิปัญญาขนมเปี๊ยะ — จากชุมชนริมคลองสู่มาตรฐานอาหารร่วมสมัย</title>
